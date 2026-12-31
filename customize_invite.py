@@ -82,7 +82,8 @@ COUNTDOWN_TARGET = "2027-02-11T09:00:00+05:30"
 PAGE_TITLE = f"{GROOM} weds {BRIDE}"   # browser-tab title
 
 # ---- 8. IMAGES -------------------------------------------------------------
-# Put your photos anywhere (e.g. in a folder called  my_photos/ ) and write the path.
+# For the local preview, drop couple photos into images/ and refresh the page.
+# To bake a specific image into the static site, put its path in the matching slot below.
 # Leave a slot as None to keep the current image.  jpg / png / webp all work.
 # Your photo is automatically cropped to fill the same shape as the old one and
 # re-saved in all the sizes the site needs - you do NOT need to resize anything.
@@ -144,7 +145,9 @@ JS_REL = os.path.join(SITE_JS_DIR, "shared-lib.BPw4mLPm.mjs") if SITE_JS_DIR els
 HTML_REL = "index.html"
 BACKUP = os.path.join(HERE, "_original")
 
-# image slot -> original file(s) in images/  (variants -1/-2 are found automatically)
+SITE_IMAGES = "assets/site-images"
+
+# Image slot -> bundled file (variants -1/-2 are found automatically).
 IMAGE_FILES = {
     "cover_desktop": "1WwE8dzVbfyyznXeI0zdv36r0.webp",
     "cover_mobile": "tcOGEtIW1cwCny8iA30UyIl2m0.webp",
@@ -397,7 +400,7 @@ def process_images():
         from PIL import Image, ImageOps
     except ImportError:
         sys.exit("Images need Pillow:  pip install pillow")
-    img_dir, bak_img = os.path.join(HERE, "images"), os.path.join(BACKUP, "images")
+    img_dir, bak_img = os.path.join(HERE, SITE_IMAGES), os.path.join(BACKUP, "images")
     os.makedirs(bak_img, exist_ok=True)
     for slot, src in todo.items():
         if slot not in IMAGE_FILES:
@@ -428,7 +431,7 @@ def restore_images():
     bak_img = os.path.join(BACKUP, "images")
     if os.path.isdir(bak_img):
         for f in os.listdir(bak_img):
-            shutil.copy2(os.path.join(bak_img, f), os.path.join(HERE, "images", f))
+            shutil.copy2(os.path.join(bak_img, f), os.path.join(HERE, SITE_IMAGES, f))
 
 
 # --------------------------------------------------------------------- main ---
