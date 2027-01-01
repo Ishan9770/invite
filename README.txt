@@ -14,8 +14,8 @@ CHANGE THE BRIDE AND GROOM PHOTOS
   An empty folder shows the bundled photos.
   To publish the new photos, commit them and push to the Vercel-connected
   branch. The Vercel build reads images/ automatically on each deployment.
-  The build creates smaller WebP gallery images and a shareable JPEG preview
-  from the first photo. The original uploads stay in images/.
+  The build creates smaller WebP gallery images. The original uploads stay
+  in images/.
 
 WHAT'S IN HERE
   index.html                  working site: loc1 markup + Framer runtime, wired to local assets

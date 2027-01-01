@@ -23,18 +23,15 @@ const photos = readdirSync(photoDirectory, { withFileTypes: true })
 
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output);
-for (const path of ['assets', 'sites', 's', 'styles.css', 'guest-links.css', 'index.static-snapshot.html']) {
+for (const path of ['assets', 'sites', 's', 'styles.css', 'index.static-snapshot.html']) {
   cpSync(join(root, path), join(output, path), { recursive: true });
 }
 
 const replacements = new Map();
-const featured = slots[0];
-let socialSource = join(root, 'assets', 'site-images', featured);
 let galleryBytes = 0;
 if (photos.length) {
   const galleryDirectory = join(output, 'gallery');
   mkdirSync(galleryDirectory);
-  socialSource = join(photoDirectory, photos[0]);
   for (const [index, fallback] of slots.entries()) {
     const source = readFileSync(join(photoDirectory, photos[index % photos.length]));
     const hash = createHash('sha256').update(source).digest('hex').slice(0, 12);
@@ -53,13 +50,6 @@ if (photos.length) {
     replacements.set(`assets/site-images/${variantName}`, { defaultUrl, variants });
   }
 }
-
-const share = await sharp(socialSource).autoOrient().resize(1200, 630, { fit: 'cover' })
-  .jpeg({ quality: 84, mozjpeg: true }).toBuffer();
-const shareHash = createHash('sha256').update(share).digest('hex').slice(0, 12);
-const sharePath = `assets/wedding-preview-${shareHash}.jpg`;
-writeFileSync(join(output, sharePath), share);
-writeFileSync(join(output, 'assets/wedding-preview.jpg'), share);
 
 const siteModules = readdirSync(join(root, 'sites'), { withFileTypes: true })
   .filter(entry => entry.isDirectory())
@@ -80,9 +70,8 @@ for (const path of ['index.html', ...siteModules]) {
     return rewritten;
   });
   if (path === 'index.html') {
-    updated = updated.replaceAll('assets/wedding-preview.jpg', sharePath)
-      .replace(/<img\b[^>]*\bsrc="gallery\/[^>]+>/g, image =>
-        image.includes('loading=') ? image : image.replace('<img ', '<img loading="lazy" '));
+    updated = updated.replace(/<img\b[^>]*\bsrc="gallery\/[^>]+>/g, image =>
+      image.includes('loading=') ? image : image.replace('<img ', '<img loading="lazy" '));
   }
   writeFileSync(join(output, path), updated);
 }
