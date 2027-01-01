@@ -59,7 +59,7 @@ VENUE = {
 # ---- 5. RSVP (WhatsApp) ----------------------------------------------------
 RSVP = {
     "whatsapp_number": "919770684291",               # country code + number, digits only (no + or spaces)
-    "event_options":   ["You have to attend all"],   # choices in the "Select Event" dropdown (add more lines if needed)
+    "event_options":   ["Wedding celebrations"],   # choices in the celebrations dropdown (add more lines if needed)
 }
 
 # ---- 6. Itinerary cards (the site has exactly 6 cards: keys 1..6) ----------
